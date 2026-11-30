@@ -7,46 +7,155 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Skeleton</title>
+<title>LAST CARGO</title>
 <style>
   /* Touch policy, per docs/LESSONS.md §2: never touch-action:none on body. */
   html, body {
     margin: 0; padding: 0; height: 100%; overflow: hidden;
     background: #05080d; color: #dfe9f2;
-    font: 500 16px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font: 500 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     touch-action: manipulation;
     -webkit-text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent;
     user-select: none; -webkit-user-select: none;
+    overscroll-behavior: none;
   }
   #stage { position: fixed; inset: 0; display: block; touch-action: none; }
+
   #ui {
     position: fixed; inset: 0; display: flex; flex-direction: column;
-    align-items: center; justify-content: center; gap: 12px;
-    padding: calc(16px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right))
-             calc(16px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));
-    box-sizing: border-box; touch-action: pan-y; pointer-events: none;
+    align-items: center; justify-content: center;
+    box-sizing: border-box;
+    padding: calc(18px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right))
+             calc(18px + env(safe-area-inset-bottom)) calc(18px + env(safe-area-inset-left));
+    touch-action: pan-y; pointer-events: none;
+    overflow: auto;
   }
+  #ui.live { display: none; }
   #ui > * { pointer-events: auto; }
-  h1 { font-size: 28px; letter-spacing: .14em; margin: 0; font-weight: 700; }
-  p { margin: 0; opacity: .62; font-size: 14px; max-width: 34ch; text-align: center; }
-  button {
-    font: inherit; font-weight: 600; color: #05080d; background: #9fe4ff;
-    border: 0; border-radius: 999px; padding: 14px 30px;
-    min-height: 48px; min-width: 48px; cursor: pointer;
+
+  .panel {
+    width: min(560px, 100%);
+    display: flex; flex-direction: column; gap: 14px;
+    animation: rise .28s ease-out both;
   }
-  button:active { transform: scale(.97); }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  .kicker {
+    font-size: 11px; letter-spacing: .28em; text-transform: uppercase;
+    color: #6fa8bd; font-weight: 700;
+  }
+  .title {
+    font-size: clamp(30px, 8vw, 52px); line-height: .95;
+    letter-spacing: .06em; font-weight: 800; margin: 0;
+    color: #eaf6ff;
+  }
+  .title em { font-style: normal; color: var(--accent, #6fe4ff); }
+  .sub { color: #8fa6b8; font-size: 14px; margin: 0; }
+
+  .log { display: flex; flex-direction: column; gap: 9px; }
+  .line {
+    display: flex; gap: 10px; align-items: baseline;
+    animation: rise .34s ease-out both;
+  }
+  .line:nth-child(2) { animation-delay: .07s; }
+  .line:nth-child(3) { animation-delay: .14s; }
+  .line:nth-child(4) { animation-delay: .21s; }
+  .who {
+    font-size: 10px; letter-spacing: .2em; font-weight: 800;
+    flex: 0 0 auto; padding-top: 2px;
+  }
+  .who.mira { color: #6fe4ff; }
+  .who.vessel { color: #ffb454; }
+  .said { font-size: 15px; color: #c8dae6; }
+
+  .stats {
+    display: flex; flex-wrap: wrap; gap: 8px 22px;
+    border-top: 1px solid #16222d; border-bottom: 1px solid #16222d;
+    padding: 12px 0;
+  }
+  .stat { display: flex; flex-direction: column; gap: 1px; }
+  .stat b { font-size: 20px; color: #eaf6ff; font-variant-numeric: tabular-nums; }
+  .stat span { font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: #6b8296; }
+
+  .btnrow { display: flex; flex-direction: column; gap: 10px; }
+  .btn {
+    font: inherit; font-weight: 700; font-size: 16px;
+    color: #05080d; background: var(--accent, #6fe4ff);
+    border: 0; border-radius: 14px; padding: 16px 22px;
+    min-height: 54px; cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    text-align: left; width: 100%;
+  }
+  .btn:active { transform: scale(.985); filter: brightness(.92); }
+  .btn.ghost {
+    background: transparent; color: #9fb6c6;
+    border: 1px solid #22323f; font-weight: 600; justify-content: center;
+  }
+  .btn .hint { font-size: 11px; font-weight: 700; opacity: .55; letter-spacing: .1em; }
+
+  .howto {
+    font-size: 13px; color: #7e94a6; line-height: 1.6;
+    border-left: 2px solid #1d2c38; padding-left: 12px;
+  }
+  .howto b { color: #b9cfdd; font-weight: 700; }
+
+  #pausebtn {
+    position: fixed; display: none;
+    top: calc(10px + env(safe-area-inset-top));
+    left: 50%; transform: translateX(-50%);
+    z-index: 20;
+    width: 44px; height: 44px; min-width: 44px; min-height: 44px;
+    border-radius: 12px; border: 1px solid #22323f;
+    background: rgba(8,14,20,.78); color: #9fb6c6;
+    font: 700 13px/1 system-ui, sans-serif;
+    letter-spacing: .04em; cursor: pointer;
+    padding: 0;
+  }
+  #pausebtn.on { display: block; }
+  #pausebtn:active { background: rgba(111,228,255,.18); }
+
+  #rot {
+    position: fixed; inset: 0; z-index: 30; display: none;
+    align-items: center; justify-content: center; flex-direction: column; gap: 14px;
+    background: rgba(5,8,13,.94); color: #9fb6c6; text-align: center;
+    padding: 24px; box-sizing: border-box; pointer-events: none;
+  }
+  #rot.show { display: flex; }
+  #rot .ph {
+    width: 54px; height: 92px; border: 2px solid #6fe4ff; border-radius: 10px;
+    animation: tilt 2.2s ease-in-out infinite;
+  }
+  @keyframes tilt {
+    0%, 40% { transform: rotate(0); }
+    60%, 100% { transform: rotate(-90deg); }
+  }
+  #rot b { color: #eaf6ff; font-size: 16px; }
+  #rot span { font-size: 13px; max-width: 28ch; line-height: 1.5; }
+
+  #toast {
+    position: fixed; left: 50%; bottom: calc(76px + env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    max-width: 82vw; text-align: center;
+    font-size: 13px; color: #ffe0b0;
+    background: rgba(12,18,24,.86); border: 1px solid #3a2a14;
+    border-radius: 10px; padding: 8px 14px;
+    opacity: 0; transition: opacity .3s; pointer-events: none;
+  }
+  #toast.on { opacity: 1; }
+
   #err {
     display: none; position: fixed; inset: 0; z-index: 99; overflow: auto;
     background: #1a0a0c; color: #ffd9d9; padding: 20px; box-sizing: border-box;
     font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap;
   }
-  #orbit { display: none; }
 </style>
 </head>
 <body>
 <div id="err"></div>
 <canvas id="stage"></canvas>
 <div id="ui"></div>
-<div id="orbit"></div>
+<div id="toast"></div>
+<button id="pausebtn" type="button" aria-label="Pause">II</button>
+<div id="rot"><div class="ph"></div><b>Rotate to landscape</b><span>Wider is better for this one. It still works upright, but the deck is easier to read sideways.</span></div>
 <script>

@@ -1,0 +1,161 @@
+// Difficulty curve — is each chapter actually winnable, and does it get harder?
+//
+// A bot plays each chapter many times with a deliberately simple policy: shoot
+// what is near, walk to the objective, patch up when hurt. It measures survival
+// rate. This is not a substitute for a human playing it, but it catches the
+// two failures that matter and that unit tests never see:
+//
+//   * a chapter that cannot be won  (the bot wins ~0%)
+//   * a chapter that plays itself    (the bot wins ~100% while taking no damage)
+//
+// Run: node tests/balance.js
+// Slow: about 8 seconds. Included in `npm run test:balance`, not in `npm test`.
+
+"use strict";
+
+var env = require("./env");
+
+var passes = 0;
+var failures = [];
+function check(name, ok, detail) {
+  if (ok) { passes++; return; }
+  failures.push(name + (detail ? " — " + detail : ""));
+}
+
+var TRIALS = 20;
+
+function dive(NS, d, w) {
+  if (NS.mode === "chapter") {
+    var go = d.getElementById("b-go");
+    if (go) go.dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
+  }
+}
+
+function trial(chapter, aimSkill) {
+  var boot = env.bootGame({ width: 891, height: 414 });
+  if (!boot || boot.error) return null;
+  var NS = boot.window.__NS;
+  var d = boot.document;
+  var w = boot.window;
+
+  NS.probe.clearSave();
+  NS.state.unlocked = 3;
+  NS.state.chapter = chapter;
+  NS.startRun();
+  dive(NS, d, w);
+  NS.probe.clearDamageLog();
+  NS.probe.addAmmo(700);
+
+  var t = 0;
+  while (NS.mode === "play" && t < 220) {
+    var P = NS.game.player;
+    var ds = NS.probe.drones();
+    var near = null, nd = Infinity;
+    for (var i = 0; i < ds.length; i++) {
+      var dd = Math.hypot(ds[i].x - P.x, ds[i].y - P.y);
+      if (dd < nd) { nd = dd; near = ds[i]; }
+    }
+
+    // Not every shot lands: aimSkill models a human who is not a machine.
+    if (near && nd < 640 && Math.random() < aimSkill) {
+      NS.probe.shootWorld(near.x, near.y);
+    }
+
+    var tx, ty, hasTarget = false;
+    var kit = NS.probe.kits().filter(function (k) { return !k.taken; })[0];
+    if (NS.game.hull < NS.game.hullMax * 0.65 && kit) {
+      tx = kit.x; ty = kit.y; hasTarget = true;
+    } else if (NS.game.cargo >= NS.game.cargoCap) {
+      tx = NS.game.gate.x; ty = NS.game.gate.y; hasTarget = true;
+    } else if (NS.game.boss && NS.game.core && !NS.game.core.taken) {
+      tx = NS.game.core.x; ty = NS.game.core.y; hasTarget = true;
+    } else {
+      var crate = NS.game.loot.filter(function (l) { return !l.taken; })[0];
+      if (crate) { tx = crate.x; ty = crate.y; hasTarget = true; }
+    }
+
+    if (hasTarget) {
+      var dx = tx - P.x, dy = ty - P.y;
+      var len = Math.hypot(dx, dy) || 1;
+      dx /= len; dy /= len;
+      // back away if something is breathing on you
+      if (near && nd < 170) { dx = (P.x - near.x) / nd; dy = (P.y - near.y) / nd; }
+      NS.probe.placePlayer(P.x + dx * 4.2, P.y + dy * 4.2);
+    }
+
+    NS.probe.tick(0.05);
+    t += 0.05;
+    if (NS.mode !== "play") break;
+  }
+
+  var damage = 0;
+  NS.probe.damageLog().forEach(function (e) { damage += e.n; });
+
+  var res = {
+    won: NS.mode === "over" && !(NS.game && NS.game.dead),
+    died: !!(NS.game && NS.game.dead),
+    damage: damage,
+    seconds: t
+  };
+  w.close();
+  return res;
+}
+
+function measure(chapter, skill) {
+  var wins = 0, damage = 0, seen = 0, secs = 0;
+  for (var i = 0; i < TRIALS; i++) {
+    var r = trial(chapter, skill);
+    if (!r) return null;
+    seen++;
+    if (r.won) wins++;
+    damage += r.damage;
+    secs += r.seconds;
+  }
+  return {
+    rate: wins / seen,
+    damage: damage / seen,
+    seconds: secs / seen
+  };
+}
+
+if (!env.bootGame({ width: 400, height: 400 })) {
+  console.log("balance: jsdom not installed — skipped");
+  process.exit(0);
+}
+
+var skilled = [0, 1, 2].map(function (ch) { return measure(ch, 0.95); });
+var sloppy = [0, 1, 2].map(function (ch) { return measure(ch, 0.55); });
+
+skilled.forEach(function (m, i) {
+  var ch = "chapter " + ["I", "II", "III"][i];
+  check(ch + " is winnable", m.rate >= 0.4,
+    "competent player survived only " + (m.rate * 100).toFixed(0) + "%");
+  check(ch + " is not a walkover", m.damage > 20 || m.rate < 0.98,
+    "survived " + (m.rate * 100).toFixed(0) + "% taking " + m.damage.toFixed(0) +
+    " damage — nothing threatens the player");
+});
+
+check("the last chapter is the hardest for a competent player",
+  skilled[2].rate <= skilled[0].rate && skilled[2].damage > skilled[0].damage,
+  "survival " + skilled.map(function (m) { return (m.rate * 100).toFixed(0) + "%"; }).join(" / ") +
+  ", damage " + skilled.map(function (m) { return m.damage.toFixed(0); }).join(" / "));
+
+check("a careless player does worse than a careful one",
+  sloppy[2].rate < skilled[2].rate || sloppy[2].damage > skilled[2].damage,
+  "skilled " + (skilled[2].rate * 100).toFixed(0) + "% vs sloppy " +
+  (sloppy[2].rate * 100).toFixed(0) + "%");
+
+check("a run takes long enough to be a run", skilled[0].seconds > 8,
+  "chapter I is over in " + skilled[0].seconds.toFixed(1) + "s");
+
+console.log("balance: survival skilled " +
+  skilled.map(function (m) { return (m.rate * 100).toFixed(0) + "%"; }).join(" / ") +
+  " | sloppy " + sloppy.map(function (m) { return (m.rate * 100).toFixed(0) + "%"; }).join(" / "));
+
+var total = passes + failures.length;
+if (failures.length) {
+  console.error("balance: " + passes + "/" + total + " passed");
+  failures.forEach(function (f) { console.error("  FAIL  " + f); });
+  process.exit(1);
+}
+console.log("balance: " + passes + "/" + total + " passed");

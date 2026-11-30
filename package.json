@@ -1,11 +1,12 @@
 {
-  "name": "untitled-game",
-  "version": "0.1.0",
+  "name": "last-cargo",
+  "version": "0.3.0",
   "private": true,
-  "description": "Single-file HTML5 game, mobile-first. Rebuilt from scratch.",
+  "description": "LAST CARGO - single-file push-and-extract shooter with a story.",
   "scripts": {
     "build": "bash build.sh",
     "start": "node dev/serve.js 8080",
-    "test": "node tests/boot.js && node tests/touch.js && node tests/ipguard.js"
+    "test": "node tests/boot.js && node tests/touch.js && node tests/render.js && node tests/flow.js && node tests/ipguard.js",
+    "test:balance": "node tests/balance.js"
   }
 }
