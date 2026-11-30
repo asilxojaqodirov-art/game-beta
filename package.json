@@ -1,0 +1,11 @@
+{
+  "name": "untitled-game",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Single-file HTML5 game, mobile-first. Rebuilt from scratch.",
+  "scripts": {
+    "build": "bash build.sh",
+    "start": "node dev/serve.js 8080",
+    "test": "node tests/boot.js && node tests/touch.js && node tests/ipguard.js"
+  }
+}

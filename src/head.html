@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#05080d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Skeleton</title>
+<style>
+  /* Touch policy, per docs/LESSONS.md §2: never touch-action:none on body. */
+  html, body {
+    margin: 0; padding: 0; height: 100%; overflow: hidden;
+    background: #05080d; color: #dfe9f2;
+    font: 500 16px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    touch-action: manipulation;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none; -webkit-user-select: none;
+  }
+  #stage { position: fixed; inset: 0; display: block; touch-action: none; }
+  #ui {
+    position: fixed; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 12px;
+    padding: calc(16px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right))
+             calc(16px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));
+    box-sizing: border-box; touch-action: pan-y; pointer-events: none;
+  }
+  #ui > * { pointer-events: auto; }
+  h1 { font-size: 28px; letter-spacing: .14em; margin: 0; font-weight: 700; }
+  p { margin: 0; opacity: .62; font-size: 14px; max-width: 34ch; text-align: center; }
+  button {
+    font: inherit; font-weight: 600; color: #05080d; background: #9fe4ff;
+    border: 0; border-radius: 999px; padding: 14px 30px;
+    min-height: 48px; min-width: 48px; cursor: pointer;
+  }
+  button:active { transform: scale(.97); }
+  #err {
+    display: none; position: fixed; inset: 0; z-index: 99; overflow: auto;
+    background: #1a0a0c; color: #ffd9d9; padding: 20px; box-sizing: border-box;
+    font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap;
+  }
+  #orbit { display: none; }
+</style>
+</head>
+<body>
+<div id="err"></div>
+<canvas id="stage"></canvas>
+<div id="ui"></div>
+<div id="orbit"></div>
+<script>
