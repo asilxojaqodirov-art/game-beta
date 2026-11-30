@@ -26,11 +26,24 @@ var TYPES = {
   ".ico": "image/x-icon"
 };
 
+var INDEX_PATHS = { "/": "/game.html", "": "/game.html", "/index.html": "/game.html" };
+
 function resolve(urlPath) {
-  var clean = decodeURIComponent(urlPath.split("?")[0].split("#")[0]);
-  if (clean === "/" || clean === "") clean = "/game.html";
+  var clean;
+  try {
+    clean = decodeURIComponent(urlPath.split("?")[0].split("#")[0]);
+  } catch (e) {
+    return null;   // malformed percent-encoding is a client error, not a crash
+  }
+  if (INDEX_PATHS[clean] !== undefined) clean = INDEX_PATHS[clean];
+
   var full = path.normalize(path.join(ROOT, clean));
-  if (full.indexOf(ROOT) !== 0) return null; // path traversal
+
+  // Traversal guard. Compare with a separator so a sibling directory whose
+  // name merely starts with the root's name (e.g. /home/user/game-beta-x)
+  // cannot slip through a bare prefix test.
+  var rootWithSep = ROOT.endsWith(path.sep) ? ROOT : ROOT + path.sep;
+  if (full !== ROOT && full.indexOf(rootWithSep) !== 0) return null;
   return full;
 }
 
