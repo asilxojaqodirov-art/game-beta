@@ -1,12 +1,12 @@
 {
   "name": "last-cargo",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "description": "LAST CARGO - single-file push-and-extract shooter with a story.",
   "scripts": {
     "build": "bash build.sh",
     "start": "node dev/serve.js 8080",
-    "test": "node tests/boot.js && node tests/touch.js && node tests/render.js && node tests/flow.js && node tests/ipguard.js",
+    "test": "node tests/boot.js && node tests/hud.js && node tests/touch.js && node tests/render.js && node tests/combat.js && node tests/flow.js && node tests/ipguard.js",
     "test:balance": "node tests/balance.js"
   }
 }

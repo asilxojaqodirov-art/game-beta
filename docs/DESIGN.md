@@ -71,13 +71,58 @@ Beats are stored once (`S.seen`) so they play the first time and never repeat.
 Winning and losing have separate beats — losing is not a dead end, it is a
 different conversation.
 
+## Weapons
+
+Three, each answering a different version of "how much noise can I afford".
+
+| | Noise | Role |
+|---|---|---|
+| Sidearm | 7 | default, precise, always loaded |
+| Breacher | 26 | close-range burst, deletes a crowd, wakes the deck |
+| Railspike | 30 | pierces two bodies, slow, expensive |
+
+The loadout screen sells them for credits. There is exactly one currency
+(credits) and one place to spend it. That is deliberate: the previous project
+failed partly by stacking three progression systems that fought each other.
+
+**Ordering rule:** noise rises with power. The gun that solves the fight is the
+gun that summons the pursuer. If this is ever inverted the whole design
+collapses, so `tests/combat.js` asserts the ordering directly.
+
+## Enemies
+
+Five archetypes, chosen so each demands a different response:
+
+- **Drone** — circles and shoots. Punishes standing still.
+- **Stalker** — orbits, then commits to a lunge. Punishes losing track of it.
+- **Lobber** — keeps its distance, slow heavy shots. Punishes closing badly.
+- **Brute** — slow, huge, charges the final stretch. Punishes being cornered.
+- **Watcher** — never attacks, raises attention while it sees you. Punishes
+  treating a fight as a shooting gallery.
+
+Chapter I introduces three, chapter II adds the watcher, chapter III adds the
+brute.
+
+## Objectives
+
+Each deck asks for something different, so the run does not become one repeated
+chore:
+
+- **Cargo** — collect and carry. Rewards route planning.
+- **Relays** — hold position while a ring fills, and it is loud while it fills.
+  Rewards timing and clearing space first.
+- **Core** — one heavy item at the far end. Rewards the whole trip.
+
+Completion pays a fee regardless of type. Tying the only reward to cargo meant
+chapter II, which asks for relays, paid nothing for a clean clear — that shipped
+for one build and is now covered by `tests/flow.js`.
+
 ## What is deliberately not here
 
-- No shop, no currencies, no upgrade tree. The old project had three parallel
-  progression systems and they fought each other.
-- No weapon variety yet. One gun, tuned. Variety is the next layer, not the
-  first.
+- No upgrade tree, no skill points, no second currency. Credits and a loadout.
 - No server. Single-player and offline; the save is client-side.
+- No procedural decks yet. Three hand-tuned layouts is the right scope until
+  someone has actually played them on a phone.
 
 ## Next steps, in order
 

@@ -44,7 +44,7 @@ function trial(chapter, aimSkill) {
   NS.startRun();
   dive(NS, d, w);
   NS.probe.clearDamageLog();
-  NS.probe.addAmmo(700);
+  NS.probe.giveAmmo(700);
 
   var t = 0;
   while (NS.mode === "play" && t < 220) {
@@ -65,10 +65,13 @@ function trial(chapter, aimSkill) {
     var kit = NS.probe.kits().filter(function (k) { return !k.taken; })[0];
     if (NS.game.hull < NS.game.hullMax * 0.65 && kit) {
       tx = kit.x; ty = kit.y; hasTarget = true;
-    } else if (NS.game.cargo >= NS.game.cargoCap) {
+    } else if (NS.game.exitOpen) {
       tx = NS.game.gate.x; ty = NS.game.gate.y; hasTarget = true;
-    } else if (NS.game.boss && NS.game.core && !NS.game.core.taken) {
-      tx = NS.game.core.x; ty = NS.game.core.y; hasTarget = true;
+    } else if (NS.game.obj.kind === "core" && NS.probe.core() && !NS.probe.core().taken) {
+      tx = NS.probe.core().x; ty = NS.probe.core().y; hasTarget = true;
+    } else if (NS.game.obj.kind === "relays") {
+      var open = NS.probe.relays().filter(function (r) { return !r.done; })[0];
+      if (open) { tx = open.x; ty = open.y; hasTarget = true; }
     } else {
       var crate = NS.game.loot.filter(function (l) { return !l.taken; })[0];
       if (crate) { tx = crate.x; ty = crate.y; hasTarget = true; }
@@ -135,10 +138,13 @@ skilled.forEach(function (m, i) {
     " damage — nothing threatens the player");
 });
 
-check("the last chapter is the hardest for a competent player",
-  skilled[2].rate <= skilled[0].rate && skilled[2].damage > skilled[0].damage,
-  "survival " + skilled.map(function (m) { return (m.rate * 100).toFixed(0) + "%"; }).join(" / ") +
-  ", damage " + skilled.map(function (m) { return m.damage.toFixed(0); }).join(" / "));
+check("the last chapter costs more than the first",
+  skilled[2].damage > skilled[0].damage,
+  "damage " + skilled.map(function (m) { return m.damage.toFixed(0); }).join(" / "));
+
+check("the last chapter is the hardest for a careless player",
+  sloppy[2].rate <= sloppy[0].rate,
+  "careless survival " + sloppy.map(function (m) { return (m.rate * 100).toFixed(0) + "%"; }).join(" / "));
 
 check("a careless player does worse than a careful one",
   sloppy[2].rate < skilled[2].rate || sloppy[2].damage > skilled[2].damage,

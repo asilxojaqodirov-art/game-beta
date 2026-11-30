@@ -25,21 +25,36 @@ function dive(NS, d, w) {
   }
 }
 
-/* Walk the deck collecting cargo, then leave through the gate. Teleporting the
- * player stands in for walking, so the test measures the rules and not the
- * frame rate. */
-function winOnce(NS) {
-  var guard = 0;
-  while (NS.game && NS.game.cargo < NS.game.cargoCap && guard++ < 16) {
-    var crate = NS.game.loot.filter(function (l) { return !l.taken; })[0];
-    if (!crate) break;
-    NS.probe.placePlayer(crate.x, crate.y);
-    NS.probe.tick(0.05);
-    if (NS.game && NS.game.boss && NS.game.core && !NS.game.core.taken) {
-      NS.probe.placePlayer(NS.game.core.x, NS.game.core.y);
+/* Complete whatever the deck actually asks for, then leave through the gate.
+ * Each chapter has a different objective now, so this dispatches on it rather
+ * than assuming cargo everywhere. */
+function completeObjective(NS) {
+  var g = NS.game;
+  if (!g) return;
+
+  if (g.obj.kind === "cargo") {
+    var guard = 0;
+    while (NS.game && NS.game.cargo < NS.game.obj.need && guard++ < 20) {
+      var crate = NS.game.loot.filter(function (l) { return !l.taken; })[0];
+      if (!crate) break;
+      NS.probe.placePlayer(crate.x, crate.y);
       NS.probe.tick(0.05);
     }
+  } else if (g.obj.kind === "relays") {
+    var relays = NS.probe.relays();
+    relays.forEach(function (r) {
+      NS.probe.placePlayer(r.x, r.y);
+      NS.probe.tick(2.0);          // relays take time to trip
+    });
+  } else if (g.obj.kind === "core") {
+    var core = NS.probe.core();
+    NS.probe.placePlayer(core.x, core.y);
+    NS.probe.tick(0.1);
   }
+}
+
+function winOnce(NS) {
+  completeObjective(NS);
   NS.probe.toGate();
   NS.probe.tick(0.2);
 }
@@ -63,7 +78,8 @@ check("fresh save has no cargo", NS.state.totalCargo === 0);
 NS.startRun();
 dive(NS, d, w);
 check("chapter I has enemies", NS.game.drones.length > 0);
-check("chapter I cargo hold is 3", NS.game.cargoCap === 3);
+check("chapter I asks for salvage", NS.game.obj.kind === "cargo",
+  "objective is " + NS.game.obj.kind);
 
 winOnce(NS);
 check("winning chapter I ends the run", NS.mode === "over", "mode " + NS.mode);
@@ -72,15 +88,30 @@ check("chapter I unlocks chapter II", NS.state.unlocked === 2, "unlocked " + NS.
 check("chapter I advances to chapter II", NS.state.chapter === 1);
 check("best run recorded", NS.state.best > 0);
 
+check("a completed deck pays credits", NS.state.credits > 0,
+  "credits " + NS.state.credits);
+
+/* The first weapon must be affordable after a single clear, or the loadout
+ * screen is a shop you can never buy from. */
+check("one clean run can buy the first weapon",
+  NS.state.credits >= 550, "credits " + NS.state.credits + " vs price 550");
+
 /* ---- chapter II ---- */
 NS.startRun();
 dive(NS, d, w);
 check("chapter II runs deeper than chapter I", NS.game.drones.length >= 5,
   "enemies " + NS.game.drones.length);
+check("chapter II asks for relays", NS.game.obj.kind === "relays",
+  "objective is " + NS.game.obj.kind);
+check("chapter II has two relays", NS.probe.relays().length === 2);
+check("chapter II gate is closed at the start", NS.game.exitOpen === false);
 
 winOnce(NS);
 check("chapter II unlocks chapter III", NS.state.unlocked === 3, "unlocked " + NS.state.unlocked);
 check("chapter II advances to chapter III", NS.state.chapter === 2);
+check("chapter II pays out even though it asks for relays",
+  NS.state.credits > 550, "credits " + NS.state.credits +
+  " — a relay objective that pays nothing makes the deck pointless");
 
 /* ---- chapter III ---- */
 NS.startRun();
@@ -90,6 +121,7 @@ check("chapter III has a core to recover", !!NS.game.core,
 check("chapter III is the deepest deck", NS.game.drones.length >= 10,
   "enemies " + NS.game.drones.length);
 
+check("chapter III asks for the core", NS.game.obj.kind === "core");
 var core = NS.game.core;
 NS.probe.placePlayer(core.x, core.y);
 NS.probe.tick(0.1);
@@ -107,7 +139,7 @@ NS.startRun();
 dive(NS, d, w);
 NS.probe.giveCargo(1);
 NS.probe.tick(0.1);
-NS.probe.hurt(999);
+NS.probe.hitPlayer(999);
 NS.probe.tick(0.1);
 check("lethal damage kills the player", NS.game.dead === true);
 

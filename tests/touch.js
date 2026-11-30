@@ -92,12 +92,22 @@ SIZES.forEach(function (size) {
     }
 
     // --- fire on the right ---
-    var beforeAmmo = NS.probe.info().ammo;
+    var beforeMag = NS.probe.info().mag;
     cv.dispatchEvent(ptr("pointerdown", w * 0.82, h * 0.5, 2));
     NS.probe.tick(0.05);
     cv.dispatchEvent(ptr("pointerup", w * 0.82, h * 0.5, 2));
-    check("right side fires at " + tag, NS.probe.info().ammo < beforeAmmo,
-      "ammo stayed at " + beforeAmmo);
+    check("right side fires at " + tag, NS.probe.info().mag < beforeMag,
+      "magazine stayed at " + beforeMag);
+
+    // --- emptying the magazine reloads rather than firing nothing ---
+    for (var shot = 0; shot < 20; shot++) {
+      cv.dispatchEvent(ptr("pointerdown", w * 0.82, h * 0.5, 2));
+      NS.probe.tick(0.12);
+      cv.dispatchEvent(ptr("pointerup", w * 0.82, h * 0.5, 2));
+    }
+    NS.probe.tick(2.5);
+    check("gun reloads when empty at " + tag, NS.probe.info().mag > 0,
+      "magazine stayed empty after " + 2.5 + "s");
 
     // --- move on the left ---
     var before = NS.game.player.x;

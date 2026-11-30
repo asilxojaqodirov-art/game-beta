@@ -141,7 +141,7 @@ check("high attention summons the pursuer",
   NS.probe.info().purseActive === true);
 
 /* damage kills, and death ends the run */
-NS.probe.hurt(500);
+NS.probe.hitPlayer(500);
 NS.probe.tick(0.1);
 check("lethal damage marks the player dead", NS.game.dead === true);
 

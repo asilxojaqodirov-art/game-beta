@@ -102,8 +102,6 @@
 
   #pausebtn {
     position: fixed; display: none;
-    top: calc(10px + env(safe-area-inset-top));
-    left: 50%; transform: translateX(-50%);
     z-index: 20;
     width: 44px; height: 44px; min-width: 44px; min-height: 44px;
     border-radius: 12px; border: 1px solid #22323f;
@@ -113,6 +111,21 @@
     padding: 0;
   }
   #pausebtn.on { display: block; }
+
+  #gunbtn {
+    position: fixed; display: none;
+    z-index: 20;
+    min-width: 88px; height: 40px;
+    border-radius: 12px; border: 1px solid #22323f;
+    background: rgba(8,14,20,.78); color: #9fe4ff;
+    font: 800 12px/1 system-ui, sans-serif;
+    letter-spacing: .1em; cursor: pointer;
+    padding: 0 12px;
+  }
+  #gunbtn.on { display: block; }
+  #gunbtn:active { background: rgba(111,228,255,.18); }
+
+  .btn small { letter-spacing: 0; }
   #pausebtn:active { background: rgba(111,228,255,.18); }
 
   #rot {
@@ -157,5 +170,6 @@
 <div id="ui"></div>
 <div id="toast"></div>
 <button id="pausebtn" type="button" aria-label="Pause">II</button>
+<button id="gunbtn" type="button" aria-label="Swap weapon">SIDE</button>
 <div id="rot"><div class="ph"></div><b>Rotate to landscape</b><span>Wider is better for this one. It still works upright, but the deck is easier to read sideways.</span></div>
 <script>
