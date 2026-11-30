@@ -17,6 +17,17 @@ No CDN, no external images, no network calls at runtime.
 **Locally:** open **`DEAD SECTOR - ZERO HOUR.html`** — one file, no server,
 no install, no network. Best on a phone in landscape.
 
+**Over HTTP** (useful for testing on a phone via your LAN, or for a static host
+such as Vercel):
+
+```bash
+npm start          # -> http://0.0.0.0:8080
+```
+
+The repo is a plain static site: point any static host at the root and it works,
+`index.html` forwards to the build. No build step is required to *serve* it —
+`build.sh` only regenerates the artifact from `src/`.
+
 ---
 
 ## Repository layout

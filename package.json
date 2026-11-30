@@ -5,7 +5,8 @@
   "description": "Single-file HTML5 top-down survival shooter, mobile-first.",
   "scripts": {
     "build": "bash build.sh",
-    "verify": "node dev/flow.js"
+    "verify": "node dev/flow.js",
+    "start": "node dev/serve.js 8080"
   },
   "devDependencies": {
     "acorn": "^8.19.0",
