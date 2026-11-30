@@ -11,8 +11,11 @@ No CDN, no external images, no network calls at runtime.
 
 ## Play the beta
 
-Open **`DEAD SECTOR - ZERO HOUR.html`** — one file, no server, no install.
-Best on a phone in landscape.
+**On a phone (easiest):** <https://asilxojaqodirov-art.github.io/game-beta/>
+— open in Safari or Chrome, rotate to landscape, tap start.
+
+**Locally:** open **`DEAD SECTOR - ZERO HOUR.html`** — one file, no server,
+no install, no network. Best on a phone in landscape.
 
 ---
 
