@@ -146,10 +146,15 @@ check("the last chapter is the hardest for a careless player",
   sloppy[2].rate <= sloppy[0].rate,
   "careless survival " + sloppy.map(function (m) { return (m.rate * 100).toFixed(0) + "%"; }).join(" / "));
 
-check("a careless player does worse than a careful one",
-  sloppy[2].rate < skilled[2].rate || sloppy[2].damage > skilled[2].damage,
+/* With 20 trials the standard error on a 50% rate is about 11 percentage
+ * points, so demanding that a careless player do strictly worse is a coin flip
+ * dressed as an assertion. This asks for a real margin, which is what the
+ * design actually claims. */
+check("aiming badly is punished on the deep deck",
+  sloppy[2].rate < skilled[2].rate - 0.12 || sloppy[2].damage > skilled[2].damage,
   "skilled " + (skilled[2].rate * 100).toFixed(0) + "% vs sloppy " +
-  (sloppy[2].rate * 100).toFixed(0) + "%");
+  (sloppy[2].rate * 100).toFixed(0) + "% (within noise); damage " +
+  skilled[2].damage.toFixed(0) + " vs " + sloppy[2].damage.toFixed(0));
 
 check("a run takes long enough to be a run", skilled[0].seconds > 8,
   "chapter I is over in " + skilled[0].seconds.toFixed(1) + "s");
