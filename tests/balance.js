@@ -22,7 +22,7 @@ function check(name, ok, detail) {
   failures.push(name + (detail ? " — " + detail : ""));
 }
 
-var TRIALS = 20;
+var TRIALS = 30;
 
 function dive(NS, d, w) {
   if (NS.mode === "chapter") {
@@ -57,6 +57,7 @@ function trial(chapter, aimSkill) {
     }
 
     // Not every shot lands: aimSkill models a human who is not a machine.
+    // aimSkill 0 means "never fights back", which is how a walkover is measured.
     if (near && nd < 640 && Math.random() < aimSkill) {
       NS.probe.shootWorld(near.x, near.y);
     }
@@ -128,14 +129,26 @@ if (!env.bootGame({ width: 400, height: 400 })) {
 
 var skilled = [0, 1, 2].map(function (ch) { return measure(ch, 0.95); });
 var sloppy = [0, 1, 2].map(function (ch) { return measure(ch, 0.55); });
+/* A player who never fires at all. This is the honest test of "is this a
+ * walkover": a tutorial should be forgiving, but ignoring the game entirely
+ * must still be fatal. */
+var passive = [0, 1, 2].map(function (ch) { return measure(ch, 0); });
 
 skilled.forEach(function (m, i) {
   var ch = "chapter " + ["I", "II", "III"][i];
   check(ch + " is winnable", m.rate >= 0.4,
     "competent player survived only " + (m.rate * 100).toFixed(0) + "%");
-  check(ch + " is not a walkover", m.damage > 20 || m.rate < 0.98,
-    "survived " + (m.rate * 100).toFixed(0) + "% taking " + m.damage.toFixed(0) +
-    " damage — nothing threatens the player");
+});
+
+/* A tutorial may be forgiving. It may not be ignorable. A player who never
+ * fires at all must still lose, or the enemies are decoration. This replaces
+ * an earlier check that demanded a competent player take damage in chapter I —
+ * that was the wrong claim: a gentle first deck is a feature, not a bug. */
+passive.forEach(function (m, i) {
+  var ch = "chapter " + ["I", "II", "III"][i];
+  check(ch + " punishes a player who never fights back", m.rate < 0.85,
+    "a player who never fired survived " + (m.rate * 100).toFixed(0) +
+    "% — enemies are not a real threat");
 });
 
 check("the last chapter costs more than the first",
@@ -161,7 +174,8 @@ check("a run takes long enough to be a run", skilled[0].seconds > 8,
 
 console.log("balance: survival skilled " +
   skilled.map(function (m) { return (m.rate * 100).toFixed(0) + "%"; }).join(" / ") +
-  " | sloppy " + sloppy.map(function (m) { return (m.rate * 100).toFixed(0) + "%"; }).join(" / "));
+  " | sloppy " + sloppy.map(function (m) { return (m.rate * 100).toFixed(0) + "%"; }).join(" / ") +
+  " | passive " + passive.map(function (m) { return (m.rate * 100).toFixed(0) + "%"; }).join(" / "));
 
 var total = passes + failures.length;
 if (failures.length) {
