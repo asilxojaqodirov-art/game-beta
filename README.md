@@ -121,4 +121,4 @@ npm run test:balance  # difficulty curve, ~15s
 
 ## Also in this repository
 
-**[DEAD SECTOR: ZERO HOUR](dead-sector/)** is a separate game: a zombie survival shooter with online co-op. [Play it](https://dead-sector-rouge.vercel.app) or [download it](../../releases).
+**[DEAD SECTOR: ZERO HOUR](dead-sector/)** is a separate game: a zombie survival shooter with online co-op. [Play it](https://dead-sector-rouge.vercel.app) or [download it](https://github.com/asilxojaqodirov-art/game-beta/tree/downloads).
