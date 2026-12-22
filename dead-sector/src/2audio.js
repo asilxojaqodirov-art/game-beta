@@ -12,6 +12,7 @@ function tone(f,d,ty='sine',v=.2,f2,out,T,rv){if(!AC)return;T=T||AC.currentTime;
 function noise(d,v,ft='lowpass',f=1000,f2,q=1,out,T,rv){if(!AC)return;T=T||AC.currentTime;const s=AC.createBufferSource(),b=AC.createBiquadFilter(),g=AC.createGain();s.buffer=nBuf;b.type=ft;b.Q.value=q;b.frequency.setValueAtTime(f,T);if(f2)b.frequency.exponentialRampToValueAtTime(M.max(30,f2),T+d);env(g,T,v,d);s.connect(b);b.connect(g);g.connect(out||aS);if(rv)g.connect(aRev);s.start(T,M.random());s.stop(T+d+.05)}
 const thump=(f,v,d=.16)=>tone(f,d,'sine',v,f*.3);
 const SX={
+quack(){for(const o of[0,.13]){const T=AC.currentTime+o;tone(620,.1,'sawtooth',.14,360,0,T);noise(.09,.12,'bandpass',1100,700,5,0,T)}},tapeS(){noise(.5,.18,'bandpass',2200,900,4);tone(90,.5,'triangle',.2,140)},radio(){noise(.12,.12,'bandpass',1800,2600,5);tone(1250,.05,'square',.035)},
 pistol(){noise(.09,.5,'lowpass',5200,700,1,0,0,1);thump(190,.5,.1);noise(.02,.3,'highpass',4000)},
 smg(){noise(.06,.34,'lowpass',6200,900,1,0,0,1);thump(230,.28,.06)},
 shotgun(){noise(.22,.85,'lowpass',3600,260,1,0,0,1);thump(130,.9,.2);noise(.03,.4,'highpass',3000)},

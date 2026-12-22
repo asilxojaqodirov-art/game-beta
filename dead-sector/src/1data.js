@@ -35,7 +35,7 @@ unlocked:["Milestone","Yutuq"],rankup:["Level {0}","{0}-daraja"],earned:["Earned
 labD:["Permanent upgrades paid with credits. They count in normal runs and co-op, not in the Daily Operation or duels.","Kreditlar evaziga doimiy yaxshilanishlar. Oddiy va birgalikdagi o'yinlarda ishlaydi, kunlik va duelda ishlamaydi."],
 coop:["Co-op","Birgalikda"],coopD:["Up to 4 players hold the same city. Everyone keeps their own loadout, credits and upgrades.","4 tagacha o'yinchi bitta shaharni himoya qiladi. Har kim o'z jihozi, krediti va yaxshilanishlari bilan."],host:["Create a room","Xona ochish"],join:["Join","Qo'shilish"],roomCode:["Room code","Xona kodi"],copyCode:["Copy invite","Taklifni nusxalash"],squad:["Squad","Jamoa"],hostTag:["host","mezbon"],waitH:["Waiting for the host to start","Mezbon boshlashini kuting"],startCo:["Start co-op run","Birgalikda boshlash"],leave:["Leave room","Xonadan chiqish"],connecting:["Connecting","Ulanmoqda"],direct:["Direct connection","To'g'ridan-to'g'ri aloqa"],relay:["Relay connection","Oraliq server orqali"],noRoom:["No room with that code, or it already started","Bunday xona yo'q yoki o'yin boshlangan"],netFail:["Could not reach the server. Check your internet.","Serverga ulanib bo'lmadi. Internetni tekshiring."],hostLeft:["The host left. The run is over.","Mezbon chiqib ketdi. O'yin tugadi."],left1:["{0} left","{0} chiqib ketdi"],joined:["{0} joined","{0} qo'shildi"],coopOff:["Co-op needs the app or the web version. It cannot run inside claude.ai.","Birgalikda o'ynash uchun ilova yoki veb-versiya kerak. claude.ai ichida ishlamaydi."],
 downed:["You are down","Siz yiqildingiz"],downD:["A teammate can stand next to you to revive you","Jamoadoshingiz yoningizda turib tiriltirishi mumkin"],reviving:["Reviving","Tiriltirilmoqda"],mateDown:["{0} is down","{0} yiqildi"],mateUp:["{0} is back up","{0} qayta turdi"],lvPend:["{0} upgrades after this wave","Bu to'lqindan keyin {0} ta yaxshilanish"],update:["You are playing offline","Siz oflayn o'ynayapsiz"],global:["World","Dunyo"],exit:["Exit game","O'yindan chiqish"],full:["Fullscreen","To'liq ekran"],
-need:["Needs {0} cores","{0} ta yadro kerak"]};
+tired:["Out of breath","Nafas yetmayapti"],need:["Needs {0} cores","{0} ta yadro kerak"]};
 let S;const LIX={},lx=p=>{const l=S&&S.lang||'en';if(l==='en')return p[0];if(l==='uz')return p[1];const i=LIX[p[0]];return i===undefined?p[0]:DIC[l][i]};const t=(k,...a)=>{let s=TX[k]?lx(TX[k]):k;a.forEach((v,i)=>s=s.replace('{'+i+'}',v));return s},tt=p=>Array.isArray(p)?lx(p):p;
 /* ================= ITEMS ================= */
 const OPS={
@@ -66,10 +66,10 @@ vulcan:{n:'Vulcan Rotary LMG',c:10500,lv:19,co:1,d:15,r:.052,sp:.1,v:980,m:130,r
 nova:{n:'Nova Plasma Repeater',c:13000,lv:22,co:2,d:30,r:.15,sp:.03,v:780,m:24,rl:1.5,res:168,rc:.5,kb:80,ty:'plasma',col:'#d98bff',snd:'plasma',d_:["Bolts that burst on impact","Tekkanda portlovchi zaryadlar"]},
 hydra:{n:'Hydra Micro-Missile Pod',c:16000,lv:25,co:3,d:62,r:.8,sp:.35,pl:3,v:430,m:4,rl:2.4,res:28,rc:1.5,kb:120,ty:'rocket',col:'#ff9a5c',snd:'rocket',d_:["Three homing rockets per pull","Har otishda uchta o'zi izlovchi raketa"]}};
 const MEL={
-crowbar:{n:'Tactical Crowbar',c:0,lv:1,d:38,r:.4,arc:2.05,rg:74,kb:430,col:'#ffd9a0',d_:["Balanced swing, heavy push","Muvozanatli zarba, kuchli surish"]},
-katana:{n:'Combat Katana',c:2400,lv:5,d:34,r:.25,arc:2.27,rg:84,kb:210,bleed:1,reflect:1,col:'#9ff0ff',d_:["Very fast, causes bleeding, returns enemy fire","Juda tez, qon oqizadi, dushman o'qini qaytaradi"]},
-baton:{n:'Riot Shock Baton',c:4400,lv:11,d:42,r:.36,arc:2.05,rg:78,kb:330,stun:.9,zap:1,col:'#fff27a',d_:["Stuns and arcs to nearby enemies","Karaxt qiladi va yaqindagilarga sakraydi"]},
-cleaver:{n:'Thermal Plasma Cleaver',c:11000,lv:18,co:2,d:105,r:.58,arc:2.2,rg:92,kb:560,burn:1,wipe:1,col:'#ff7a3c',d_:["Huge damage, ignites, destroys enemy projectiles","Ulkan zarar, yoqadi, dushman o'qlarini yo'q qiladi"]}};
+crowbar:{n:'Tactical Crowbar',c:0,lv:1,d:36,r:.66,arc:1.75,rg:72,kb:340,st:9,col:'#ffd9a0',d_:["Balanced swing, heavy push","Muvozanatli zarba, kuchli surish"]},
+katana:{n:'Combat Katana',c:2400,lv:5,d:30,r:.44,arc:1.85,rg:80,kb:170,st:7,bleed:1,reflect:1,col:'#9ff0ff',d_:["Very fast, causes bleeding, returns enemy fire","Juda tez, qon oqizadi, dushman o'qini qaytaradi"]},
+baton:{n:'Riot Shock Baton',c:4400,lv:11,d:40,r:.62,arc:1.75,rg:76,kb:270,stun:.55,st:9,zap:1,col:'#fff27a',d_:["Stuns and arcs to nearby enemies","Karaxt qiladi va yaqindagilarga sakraydi"]},
+cleaver:{n:'Thermal Plasma Cleaver',c:11000,lv:18,co:2,d:98,r:1,arc:1.95,rg:90,kb:460,st:16,burn:1,wipe:1,col:'#ff7a3c',d_:["Huge damage, ignites, destroys enemy projectiles","Ulkan zarar, yoqadi, dushman o'qlarini yo'q qiladi"]}};
 const THR={
 thermite:{n:'Thermite Incendiary',c:0,lv:1,col:'#ff8a2e',d:["Burning pool for 6 s","6 s yonuvchi maydon"]},
 shrapnel:{n:'Shrapnel Cluster',c:1500,lv:4,col:'#ffd35c',d:["One blast, then six more","Bitta portlash, keyin yana oltita"]},
@@ -150,6 +150,7 @@ b_rav:{n:"Iron Ravager",hp:2300,sp:104,r:42,d:34,xp:25,cr:80,sc:1500,boss:1,skin
 b_mat:{n:"Plague Matriarch",hp:3000,sp:66,r:46,d:26,xp:25,cr:80,sc:1700,boss:1,skin:'#8fae62'},
 b_tem:{n:"Tempest Core",hp:2700,sp:96,r:36,d:24,xp:25,cr:80,sc:1900,boss:1,skin:'#7fb4ff'},
 b_ovr:{n:"Overlord Prime",hp:4200,sp:70,r:44,d:30,xp:30,cr:110,sc:2500,boss:1,skin:'#b0a8b8'}};
+EN.b_arc={n:'The Architect',hp:5200,sp:92,r:34,d:26,xp:30,cr:200,sc:5000,boss:1,skin:'#5a4a72'};EN.nest={n:'Nest',hp:360,sp:0,r:27,d:0,xp:4,cr:8,sc:120,w:99,cost:0,skin:'#8a3a44',st:1};
 const BOSSES=['b_rav','b_mat','b_tem','b_ovr'];
 const AFF={arm:{n:["Armored","Zirhli"],col:'#c9d3dc'},swift:{n:["Swift","Tez"],col:'#ffe45c'},vol:{n:["Volatile","Portlovchi"],col:'#ff7b3d'},reg:{n:["Regenerating","Tiklanuvchi"],col:'#5fe08a'}};
 const ACH=[
@@ -170,8 +171,8 @@ const leagueOf=rp=>{let i=0;LEAGUES.forEach((l,k)=>{if(rp>=l.p)i=k});return i},e
 const STY=['D','C','B','A','S','SS','SSS'],STM=[1,1.25,1.5,2,2.5,3,4],STC=['#8b95a1','#9fb4c4','#5fe08a','#35d6e8','#ffc247','#ff7b3d','#ff4a5e'];
 /* ================= SAVE ================= */
 const KEY='deadsector_zerohour_v2';
-const defS=()=>({v:2,lang:null,ctl:null,call:'',cr:0,co:0,xp:0,rp:0,own:{valk:1,scout:1,viper:1,crowbar:1,thermite:1,none:1,claymore:1},mk:{},eq:{op:'valk',suit:'scout',s:['viper',null],mel:'crowbar',thr:'thermite',drone:'none',dep:'claymore'},lab:{hp:0,ag:0,mm:0,sc:0,cr:0},ach:{},best:{wave:0,kills:0,score:0,style:0},st:{runs:0,kills:0,melee:0,boss:0,bk:{},flaw:0,wb:0,pe:0,pr:0,style:0,t3:0,time:0},hist:[],daily:{},vm:.55,vs:.8,mute:0,aa:1,shake:1,q:'auto',mode:'dusk',thrt:0,thrMax:0,tut:0});
-const merge=x=>{const d=defS();for(const k in x)if(k in d)d[k]=(d[k]&&typeof d[k]==='object'&&!Array.isArray(d[k]))?Object.assign(d[k],x[k]):x[k];for(const s of[0,1])if(d.eq.s[s]&&!GUNS[d.eq.s[s]])d.eq.s[s]=null;return d};
+const defS=()=>({v:2,lang:null,ctl:null,call:'',cr:0,co:0,xp:0,rp:0,own:{valk:1,scout:1,viper:1,crowbar:1,thermite:1,none:1,claymore:1},mk:{},eq:{op:'valk',suit:'scout',s:['viper',null],mel:'crowbar',thr:'thermite',drone:'none',dep:'claymore'},lab:{hp:0,ag:0,mm:0,sc:0,cr:0},ach:{},best:{wave:0,kills:0,score:0,style:0},st:{runs:0,kills:0,melee:0,boss:0,bk:{},flaw:0,wb:0,pe:0,pr:0,style:0,t3:0,time:0},hist:[],daily:{},vm:.55,vs:.8,mute:0,aa:1,shake:1,q:'auto',mode:'dusk',thrt:0,thrMax:0,tut:0,diff:1,fps:0,bh:0,sto:{st:{},tp:{},dk:{}}});
+const merge=x=>{const d=defS();for(const k in x)if(k in d)d[k]=(d[k]&&typeof d[k]==='object'&&!Array.isArray(d[k]))?Object.assign(d[k],x[k]):x[k];for(const s of[0,1])if(d.eq.s[s]&&!GUNS[d.eq.s[s]]&&!/^(hound|echo|quack|zero)$/.test(d.eq.s[s]))d.eq.s[s]=null;return d};
 function loadS(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x)return merge(x);const o=JSON.parse(localStorage.getItem('deadsector_zerohour_v1')||'null'),d=defS();if(o){d.lang=o.lang;d.ctl=o.ctl}return d}catch(e){return defS()}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 S=loadS();addEventListener('pagehide',save);addEventListener('beforeunload',save);

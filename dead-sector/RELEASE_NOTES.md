@@ -17,3 +17,13 @@ Zombie survival shooter. Alone, or online with up to three friends. **[Play in t
 - Change your callsign any time: tap it on the hub, or open settings, even in the middle of a co-op run
 - Settings button on screen while you play
 - Fixed: a revived host stayed at zero health, invisible to themselves and unable to take damage
+
+**New in 4.0.0**
+- Story mode: eight missions, three stars each, radio dialogue, and a secret ninth mission with its own boss
+- Easter eggs: a hidden tape and a rubber duck in every story mission, a jukebox, and something under the logo
+- Five weapons that can only be earned
+- Survival maps are about three times larger, with city, docks and park districts
+- Difficulty: Easy, Normal, Hard, Nightmare
+- Graphics: Auto, Low, Medium, High. Optional FPS counter
+- Melee has a real recovery time, costs stamina, and hits large groups for less
+- With no ammo left you now strike with your melee weapon

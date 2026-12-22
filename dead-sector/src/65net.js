@@ -1,7 +1,7 @@
 /* ================= ONLINE: rooms, direct links, shared world =================
    One player hosts and simulates the infected. Everyone simulates their own operative, bullets and loot,
    and reports hits. Supabase only introduces players to each other; the game then runs peer to peer. */
-const SB={url:'https://blmuuymlqmitqebongik.supabase.co',key:'sb_publishable_czLsKGakM-zb7xzwBtPbfA_xneNAoUB'},ONLINE=!window.claude,CV=1;
+const SB={url:'https://blmuuymlqmitqebongik.supabase.co',key:'sb_publishable_czLsKGakM-zb7xzwBtPbfA_xneNAoUB'},ONLINE=!window.claude,CV=2;
 const rid=n=>{const a='ABCDEFGHJKMNPQRSTUVWXYZ23456789',b=crypto.getRandomValues(new Uint8Array(n));return Array.from(b,v=>a[v%a.length]).join('')};
 const CO={on:0,host:0,cl:0,st:'off',id:'',code:'',lob:[],pr:{},me:null,ev:[],hq:[],ws:null,peers:{},seq:0,rs:0,tS:0,tP:0,tE:0,last:0,relay:0,cos:0,run:0,
 n(){return this.on?1+Object.keys(this.pr).length:1},
@@ -27,8 +27,8 @@ tx(id,m,un){const p=this.peers[id];if(p&&p.ok){const c=un?p.u:p.r;try{if(!un||c.
 all(m,un){if(this.host)for(const k in this.pr)this.tx(k,m,un);else if(this.hid)this.tx(this.hid,m,un)},
 gone(id){const p=this.lob.find(q=>q.id===id);if(this.host){if(p){this.lob=this.lob.filter(q=>q.id!==id);UI.toast(t('left1',p.n));if(this.pr[id]){delete this.pr[id];this.ev.push(['lv',id])}if(this.peers[id]){try{this.peers[id].pc.close()}catch(e){}delete this.peers[id]}if(!this.run)this.lobby()}}else if(id===this.hid){const r=this.run;this.leave();if(r&&G&&G.on){UI.toast(t('hostLeft'));endRun(1)}else{this.st='none';UI.co()}}},
 /* ---- run ---- */
-start(){if(!this.host||this.st!=='lobby')return;const c={type:'coop',seed:(M.random()*1e9)|0,mode:S.mode,threat:S.thrt};for(const p of this.lob)if(p.id!==this.id)this.tx(p.id,{t:'go',c,l:this.lob});this.begin(c)},
-begin(c){this.on=1;this.cl=this.host?0:1;this.run=1;this.pr={};this.seq=0;this.rs=0;this.ev=[];this.hq=[];this.last=T0;for(const p of this.lob)if(p.id!==this.id)this.pr[p.id]={rem:p.id,n:p.n,op:p.op,suit:'scout',x:1370,y:710,tx:1370,ty:710,vx:0,vy:0,a:0,ta:0,mva:0,mv:0,walk:0,r:14,hp:100,mhp:100,fire:0,g:'viper',mel:'crowbar',cl:0,roll:0,down:0,si:0,t:T0,cd:0,swT:0,swD:1,bub:0};startRun(c);const i=this.lob.findIndex(p=>p.id===this.id);P.x+=[-24,24,-24,24][i]||0;P.y+=[-24,-24,24,24][i]||0},
+start(){if(!this.host||this.st!=='lobby')return;const c={type:'coop',seed:(M.random()*1e9)|0,mode:S.mode,threat:DIFF[S.diff].t};for(const p of this.lob)if(p.id!==this.id)this.tx(p.id,{t:'go',c,l:this.lob});this.begin(c)},
+begin(c){this.on=1;this.cl=this.host?0:1;this.run=1;this.pr={};this.seq=0;this.rs=0;this.ev=[];this.hq=[];this.last=T0;for(const p of this.lob)if(p.id!==this.id)this.pr[p.id]={rem:p.id,n:p.n,op:p.op,suit:'scout',x:1370,y:710,tx:1370,ty:710,vx:0,vy:0,a:0,ta:0,mva:0,mv:0,walk:0,r:14,hp:100,mhp:100,fire:0,g:'viper',mel:'crowbar',cl:0,roll:0,down:0,si:0,t:T0,cd:0,swT:0,swD:1,bub:0};startRun(c);for(const k in this.pr){const q=this.pr[k];q.x=q.tx=CXW;q.y=q.ty=CYW}const i=this.lob.findIndex(p=>p.id===this.id);P.x+=[-24,24,-24,24][i]||0;P.y+=[-24,-24,24,24][i]||0},
 rx(id,m){const p=this.pr[id];if(p)p.t=T0;if(id===this.hid)this.last=T0;
 if(m.t==='lob'){this.lob=m.l;UI.co();return}
 if(m.t==='go'&&!this.host){this.lob=m.l;this.begin(m.c);return}
