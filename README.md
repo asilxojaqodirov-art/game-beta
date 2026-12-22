@@ -1,4 +1,4 @@
-# DEAD SECTOR: ZERO HOUR 3.0.0 downloads
+# DEAD SECTOR: ZERO HOUR 3.1.0 downloads
 
 [Play in the browser](https://dead-sector-rouge.vercel.app), or download:
 
