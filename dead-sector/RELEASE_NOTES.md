@@ -11,3 +11,9 @@ Zombie survival shooter. Alone, or online with up to three friends. **[Play in t
 - World leaderboard, daily operation, duels and a ranked league
 - Keyboard and mouse, touch, or controller
 - Eight languages: English, Uzbek, Russian, German, French, Spanish, Portuguese, Turkish
+
+**New in 3.1.0**
+- Simpler menus: four tabs instead of seven, one big Deploy button, and an armory with one item card at a time
+- Change your callsign any time: tap it on the hub, or open settings, even in the middle of a co-op run
+- Settings button on screen while you play
+- Fixed: a revived host stayed at zero health, invisible to themselves and unable to take damage
