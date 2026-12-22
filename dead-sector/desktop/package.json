@@ -1,0 +1,68 @@
+{
+ "name": "dsbuild",
+ "version": "3.0.0",
+ "description": "x",
+ "main": "index.js",
+ "scripts": {
+  "test": "echo \"Error: no test specified\" && exit 1"
+ },
+ "keywords": [],
+ "author": "Shohjahon",
+ "license": "ISC",
+ "devDependencies": {
+  "@electron/packager": "^20.3.1",
+  "electron": "^33.4.11",
+  "electron-builder": "^26.18.0"
+ },
+ "build": {
+  "appId": "uz.deadsector.zerohour",
+  "productName": "DEAD SECTOR ZERO HOUR",
+  "electronVersion": "33.4.11",
+  "directories": {
+   "app": "app",
+   "output": "dist",
+   "buildResources": "build"
+  },
+  "files": [
+   "**/*"
+  ],
+  "compression": "maximum",
+  "electronLanguages": [
+   "en-US",
+   "ru",
+   "de",
+   "fr",
+   "es",
+   "pt-BR",
+   "tr",
+   "uz"
+  ],
+  "win": {
+   "target": [
+    {
+     "target": "portable",
+     "arch": [
+      "x64"
+     ]
+    }
+   ],
+   "icon": "build/icon.png"
+  },
+  "portable": {
+   "artifactName": "Dead-Sector-Portable.exe"
+  },
+  "nsis": {
+   "artifactName": "Dead-Sector-Setup.exe",
+   "oneClick": false,
+   "allowToChangeInstallationDirectory": true,
+   "createDesktopShortcut": true
+  },
+  "linux": {
+   "target": [
+    "dir"
+   ],
+   "category": "Game",
+   "icon": "build/icon.png"
+  }
+ }
+}

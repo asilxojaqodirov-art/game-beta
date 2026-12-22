@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=DEAD SECTOR: ZERO HOUR
+Comment=Top-down infected survival with online co-op
+Exec=deadsector
+Icon=uz.deadsector.ZeroHour
+Categories=Game;ActionGame;
+Terminal=false

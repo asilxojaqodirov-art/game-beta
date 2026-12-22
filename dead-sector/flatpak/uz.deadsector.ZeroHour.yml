@@ -1,0 +1,19 @@
+id: uz.deadsector.ZeroHour
+runtime: org.freedesktop.Platform
+runtime-version: '25.08'
+sdk: org.freedesktop.Sdk
+base: org.electronjs.Electron2.BaseApp
+base-version: '25.08'
+command: deadsector
+separate-locales: false
+finish-args: [--share=ipc, --share=network, --socket=fallback-x11, --socket=wayland, --socket=pulseaudio, --device=all]
+modules:
+  - name: deadsector
+    buildsystem: simple
+    build-commands:
+      - mkdir -p /app/main && cp -a app/. /app/main/
+      - install -Dm755 run.sh /app/bin/deadsector
+      - install -Dm644 uz.deadsector.ZeroHour.desktop -t /app/share/applications/
+      - install -Dm644 uz.deadsector.ZeroHour.metainfo.xml -t /app/share/metainfo/
+      - install -Dm644 icon512.png /app/share/icons/hicolor/512x512/apps/uz.deadsector.ZeroHour.png
+    sources: [{type: dir, path: .}]

@@ -116,3 +116,9 @@ npm run test:balance  # difficulty curve, ~15s
   aims badly.
 - Single-player, offline, no server — so the save is client-side and editable by
   anyone determined enough. There is nothing valuable to protect.
+
+---
+
+## Also in this repository
+
+**[DEAD SECTOR: ZERO HOUR](dead-sector/)** is a separate game: a zombie survival shooter with online co-op. [Play it](https://dead-sector-rouge.vercel.app) or [download it](../../releases).
