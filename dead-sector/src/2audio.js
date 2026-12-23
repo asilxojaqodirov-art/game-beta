@@ -12,6 +12,7 @@ function tone(f,d,ty='sine',v=.2,f2,out,T,rv){if(!AC)return;T=T||AC.currentTime;
 function noise(d,v,ft='lowpass',f=1000,f2,q=1,out,T,rv){if(!AC)return;T=T||AC.currentTime;const s=AC.createBufferSource(),b=AC.createBiquadFilter(),g=AC.createGain();s.buffer=nBuf;b.type=ft;b.Q.value=q;b.frequency.setValueAtTime(f,T);if(f2)b.frequency.exponentialRampToValueAtTime(M.max(30,f2),T+d);env(g,T,v,d);s.connect(b);b.connect(g);g.connect(out||aS);if(rv)g.connect(aRev);s.start(T,M.random());s.stop(T+d+.05)}
 const thump=(f,v,d=.16)=>tone(f,d,'sine',v,f*.3);
 const SX={
+sig_lure(){for(let i=0;i<4;i++)tone(i%2?980:720,.14,'sine',.16,i%2?720:980,0,AC.currentTime+i*.13,1);noise(.4,.12,'bandpass',2400,1200,5)},sig_rage(){tone(110,.8,'sawtooth',.3,420,0,0,1);tone(116,.8,'square',.12,390);noise(.7,.4,'bandpass',900,3200,3,0,0,1)},sig_dance(){[0,4,7,12].forEach((n,i)=>tone(mN(36+n),.2,'square',.1,0,0,AC.currentTime+i*.07,1));thump(120,.8,.2)},
 quack(){for(const o of[0,.13]){const T=AC.currentTime+o;tone(620,.1,'sawtooth',.14,360,0,T);noise(.09,.12,'bandpass',1100,700,5,0,T)}},tapeS(){noise(.5,.18,'bandpass',2200,900,4);tone(90,.5,'triangle',.2,140)},radio(){noise(.12,.12,'bandpass',1800,2600,5);tone(1250,.05,'square',.035)},
 pistol(){noise(.09,.5,'lowpass',5200,700,1,0,0,1);thump(190,.5,.1);noise(.02,.3,'highpass',4000)},
 smg(){noise(.06,.34,'lowpass',6200,900,1,0,0,1);thump(230,.28,.06)},

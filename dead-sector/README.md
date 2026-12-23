@@ -1,19 +1,21 @@
 # DEAD SECTOR: ZERO HOUR
 
-Top-down infected survival shooter. Alone, or online with up to three friends.
+Infected survival shooter in first-person 3D or top-down 2D. Alone, or online with up to three friends.
 
 **Play in the browser:** https://dead-sector-rouge.vercel.app
 
-**Download:** go to the [downloads page](https://github.com/asilxojaqodirov-art/game-beta/tree/downloads). Windows `.exe` (portable, no install), Android `.apk`, Linux `.flatpak`.
+**Download:** go to the [latest release](https://github.com/asilxojaqodirov-art/game-beta/releases/latest) or the [downloads page](https://github.com/asilxojaqodirov-art/game-beta/tree/downloads). Windows `.exe` (portable, no install), Android `.apk`, Linux `.flatpak`.
 
 - 6 operatives, 12 guns, 4 melee weapons, 9 main enemy types, 4 two-phase bosses, 26 run upgrades
 - Online co-op for 4 with room codes, world leaderboard, daily operation, duels, ranked league
 - Keyboard and mouse, touch, or controller
+- 3D: jump, climb, enter buildings, ragdolls. 2D and 3D run the same game, switch in settings
+- Radio: lure, enrage or make the horde dance
 - English, Uzbek, Russian, German, French, Spanish, Portuguese, Turkish
 
 ## Build
 
-`bash build.sh` joins `src/` into one `index.html` with no dependencies.
+`bash build.sh` joins `src/` and three.js 0.160.1 (MIT, in `src/vendor/`) into one `index.html`. Nothing to install.
 
 | Target | How |
 |---|---|

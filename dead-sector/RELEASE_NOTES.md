@@ -12,11 +12,19 @@ Zombie survival shooter. Alone, or online with up to three friends. **[Play in t
 - Keyboard and mouse, touch, or controller
 - Eight languages: English, Uzbek, Russian, German, French, Spanish, Portuguese, Turkish
 
-**New in 3.1.0**
-- Simpler menus: four tabs instead of seven, one big Deploy button, and an armory with one item card at a time
-- Change your callsign any time: tap it on the hub, or open settings, even in the middle of a co-op run
-- Settings button on screen while you play
-- Fixed: a revived host stayed at zero health, invisible to themselves and unable to take damage
+**New in 5.0.0**
+- First-person 3D, with a third-person camera on V. The top-down 2D view is still there: switch in settings
+- Jump with Space, dodge with Shift, climb on cars and containers. The infected climb after you
+- Buildings you can enter through doors and windows, with supplies inside
+- New sculpted infected with faces and torn clothes, and ragdoll physics
+- Radio: Z lures the horde, X enrages it, C makes it dance
+- Larger maps, walled in, with more city beyond the wall
+- Harder difficulties pay more credits: Easy x0.7, Normal x1, Hard x1.8, Nightmare x3
+- The armory shows what an upgrade gives before you pay
+- Your skill is ready when a run starts
+- 3D lowers its own resolution when the frame rate drops, and warns you if the browser is not using the graphics card
+
+Saves from 4.0.0 carry over. For online co-op everyone needs 5.0.0.
 
 **New in 4.0.0**
 - Story mode: eight missions, three stars each, radio dialogue, and a secret ninth mission with its own boss
@@ -27,3 +35,9 @@ Zombie survival shooter. Alone, or online with up to three friends. **[Play in t
 - Graphics: Auto, Low, Medium, High. Optional FPS counter
 - Melee has a real recovery time, costs stamina, and hits large groups for less
 - With no ammo left you now strike with your melee weapon
+
+**New in 3.1.0**
+- Simpler menus: four tabs instead of seven, one big Deploy button, and an armory with one item card at a time
+- Change your callsign any time: tap it on the hub, or open settings, even in the middle of a co-op run
+- Settings button on screen while you play
+- Fixed: a revived host stayed at zero health, invisible to themselves and unable to take damage

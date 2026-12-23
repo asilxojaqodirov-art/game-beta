@@ -42,7 +42,7 @@ for(const[k,...v]of[
 ['fSec','Beat the secret boss','Maxfiy bossni yeng','Победи секретного босса','Besiege den geheimen Boss','Bats le boss secret','Derrota al jefe secreto','Derrote o chefe secreto','Gizli bossu yen'],
 ['tape','TAPE {0}','{0}-KASSETA','КАССЕТА {0}','KASSETTE {0}','CASSETTE {0}','CINTA {0}','FITA {0}','KASET {0}'],
 ])TX[k]=T8(...v);
-const DIFF=[{k:'easy',t:-1},{k:'normal',t:0},{k:'hard',t:2},{k:'night',t:4}];
+const DIFF=[{k:'easy',t:-1,c:.7},{k:'normal',t:0,c:1},{k:'hard',t:2,c:1.8},{k:'night',t:4,c:3}];
 ACH.find(a=>a.id==='thr3').d=T8('Reach wave 10 on Nightmare',"Dahshat darajasida 10-to\'lqinga yet",'Дойди до волны 10 на «Кошмаре»','Erreiche Welle 10 auf Albtraum','Atteins la vague 10 en Cauchemar','Llega a la oleada 10 en Pesadilla','Chegue à onda 10 em Pesadelo',"Kâbus'ta 10. dalgaya ulaş");
 ACH.find(a=>a.id==='boss4').g=()=>[BOSSES.filter(k=>S.st.bk[k]).length,4];
 ACH.push({id:'story',n:T8('Case Closed','Ish yopildi','Дело закрыто','Fall gelöst','Affaire classée','Caso cerrado','Caso encerrado','Dosya kapandı'),d:T8('Finish the story','Hikoyani tugating','Пройди сюжет','Beende die Story',"Termine l'histoire",'Termina la historia','Termine a história','Hikâyeyi bitir'),g:()=>[Object.keys(S.sto.st).filter(k=>+k<8&&S.sto.st[k]&1).length,8],r:5000},
