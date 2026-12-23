@@ -4,7 +4,7 @@ Infected survival shooter in first-person 3D or top-down 2D. Alone, or online wi
 
 **Play in the browser:** https://dead-sector-rouge.vercel.app
 
-**Download:** go to the [latest release](https://github.com/asilxojaqodirov-art/game-beta/releases/latest) or the [downloads page](https://github.com/asilxojaqodirov-art/game-beta/tree/downloads). Windows `.exe` (portable, no install), Android `.apk`, Linux `.flatpak`.
+**Download:** go to the [downloads page](https://github.com/asilxojaqodirov-art/game-beta/tree/downloads). Windows `.exe` (portable, no install), Android `.apk`, Linux `.flatpak`.
 
 - 6 operatives, 12 guns, 4 melee weapons, 9 main enemy types, 4 two-phase bosses, 26 run upgrades
 - Online co-op for 4 with room codes, world leaderboard, daily operation, duels, ranked league
